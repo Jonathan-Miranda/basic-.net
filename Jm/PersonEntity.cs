@@ -15,5 +15,17 @@
         public string Email { get; private set; } = string.Empty;
         // telefono
         public string PhoneNumber { get; private set; } = string.Empty;
+
+        //constructor
+        public PersonEntity( string code, string firstName, string lastName, string email, string phoneNumber) {
+            //generamos el id con el metodo NewGuid()
+            Id = Guid.NewGuid();
+            // asignar valores con los campos que recibimos
+            Code = code.Trim().ToUpper();
+            FirstName = firstName.Trim();
+            LastName = lastName.Trim();
+            Email = email.Trim().ToLower();
+            PhoneNumber = phoneNumber.Trim();
+        }
     }
 }
